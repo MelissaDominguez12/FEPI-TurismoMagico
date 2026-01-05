@@ -1,0 +1,1266 @@
+{
+  "usuarios": [
+    {
+      "id": "u_1",
+      "nombre": "Juan Publico",
+      "correo": "juan@example.com",
+      "password": "$2b$10$yVsg0Xu3tHRjusJ8HbXGQOOj3VpmXgoNra8Q4mxAdwJUCHmxuH/p2",
+      "role": "user",
+      "preferencias": []
+    }
+  ],
+  "proveedores": [],
+  "niveles": [],
+  "categoria_hotel": [
+    {
+      "id": 1,
+      "nombre": "1 estrella",
+      "coordenadas": {
+        "lat": 19.71557920443242,
+        "long": -99.21068788765753
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tepotzotlan_01.jpg/800px-Tepotzotlan_01.jpg",
+      "calificacion": 4.2,
+      "comentarios": []
+    },
+    {
+      "id": 2,
+      "nombre": "2 estrellas",
+      "coordenadas": {
+        "lat": 19.73186501449394,
+        "long": -99.20376688800123
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tepotzotlan_01.jpg/800px-Tepotzotlan_01.jpg",
+      "calificacion": 3.2,
+      "comentarios": []
+    },
+    {
+      "id": 3,
+      "nombre": "3 estrellas",
+      "coordenadas": {
+        "lat": 19.718070983012375,
+        "long": -99.21382654140896
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tepotzotlan_01.jpg/800px-Tepotzotlan_01.jpg",
+      "calificacion": 3.5,
+      "comentarios": []
+    },
+    {
+      "id": 4,
+      "nombre": "4 estrellas",
+      "coordenadas": {
+        "lat": 19.71642742643323,
+        "long": -99.21280831566912
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tepotzotlan_01.jpg/800px-Tepotzotlan_01.jpg",
+      "calificacion": 3.8,
+      "comentarios": []
+    },
+    {
+      "id": 5,
+      "nombre": "5 estrellas",
+      "coordenadas": {
+        "lat": 19.726089654645463,
+        "long": -99.20096449378723
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tepotzotlan_01.jpg/800px-Tepotzotlan_01.jpg",
+      "calificacion": 3.9,
+      "comentarios": []
+    },
+    {
+      "id": 6,
+      "nombre": "N/A",
+      "coordenadas": {
+        "lat": 19.724907393375922,
+        "long": -99.21338195709254
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tepotzotlan_01.jpg/800px-Tepotzotlan_01.jpg",
+      "calificacion": 4,
+      "comentarios": []
+    }
+  ],
+  "tipo_servicio_alimento": [],
+  "tipo_alimento": [],
+  "tipo_pago": [],
+  "localidades": [],
+  "tipo_hotel": [],
+  "atributos": [
+    {
+      "_id": "attr_1",
+      "nombre": "Naturaleza",
+      "descripcion": "Disfruta de paisajes y aire libre",
+      "img": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      "_id": "attr_2",
+      "nombre": "Cultura",
+      "descripcion": "Museos, historia y tradiciones",
+      "img": "https://images.unsplash.com/photo-1518998053901-5348d3969105?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      "_id": "attr_3",
+      "nombre": "Gastronomía",
+      "descripcion": "Sabores locales y restaurantes",
+      "img": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      "_id": "attr_4",
+      "nombre": "Aventura",
+      "descripcion": "Actividades extremas y deporte",
+      "img": "https://images.unsplash.com/photo-1533669955142-6a73332af4db?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      "_id": "attr_5",
+      "nombre": "Relajación",
+      "descripcion": "Spas, calma y descanso",
+      "img": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      "_id": "attr_6",
+      "nombre": "Vida Nocturna",
+      "descripcion": "Bares, música y fiesta",
+      "img": "https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=400&q=80"
+    }
+  ],
+  "servicios": [
+    {
+      "id": 1,
+      "nombre": "Ex colegio de San Francisco Javier - Museo Nacional del Virreinato",
+      "localidad": 1,
+      "categoria": 2,
+      "tipo": 20,
+      "subtipo": 21,
+      "jerarquia": 4,
+      "tangible": true,
+      "coordenadas": {
+        "lat": 19.71529017418398,
+        "long": -99.20885979902431
+      },
+      "horarios": {
+        "lunes": "Cerrado",
+        "martes": "09:00 - 17:00",
+        "domingo": "10:00 - 15:00"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1518998053901-5348d3969105?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 3.3,
+      "comentarios": []
+    },
+    {
+      "id": 2,
+      "nombre": "Cabecera Municipal",
+      "localidad": 1,
+      "categoria": 2,
+      "tipo": 12,
+      "subtipo": 13,
+      "jerarquia": 3,
+      "tangible": true,
+      "coordenadas": {
+        "lat": 19.72099009500635,
+        "long": -99.21139627249883
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1596135811065-276632c020d0?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 3.3,
+      "comentarios": []
+    },
+    {
+      "id": 3,
+      "nombre": "Mercado Municipal",
+      "localidad": 1,
+      "categoria": 3,
+      "tipo": 26,
+      "subtipo": 27,
+      "jerarquia": 2,
+      "tangible": true,
+      "coordenadas": {
+        "lat": 19.73049520093234,
+        "long": -99.2060750552732
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tepotzotlan_01.jpg/800px-Tepotzotlan_01.jpg",
+      "calificacion": 4.5,
+      "comentarios": []
+    },
+    {
+      "id": 4,
+      "nombre": "Mercado de Artesanías",
+      "localidad": 1,
+      "categoria": 3,
+      "tipo": 26,
+      "subtipo": 27,
+      "jerarquia": 2,
+      "tangible": true,
+      "coordenadas": {
+        "lat": 19.729931048241014,
+        "long": -99.21761008946662
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tepotzotlan_01.jpg/800px-Tepotzotlan_01.jpg",
+      "calificacion": 4.1,
+      "comentarios": []
+    },
+    {
+      "id": 5,
+      "nombre": "Festival de Música Antigua",
+      "localidad": 1,
+      "categoria": 5,
+      "tipo": 42,
+      "subtipo": 43,
+      "jerarquia": 2,
+      "tangible": false,
+      "coordenadas": {
+        "lat": 19.731979375450965,
+        "long": -99.2043615828256
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tepotzotlan_01.jpg/800px-Tepotzotlan_01.jpg",
+      "calificacion": 4.2,
+      "comentarios": []
+    },
+    {
+      "id": 6,
+      "nombre": "Fiesta del Señor del Nicho",
+      "localidad": 1,
+      "categoria": 5,
+      "tipo": 42,
+      "subtipo": 44,
+      "jerarquia": 2,
+      "tangible": false,
+      "coordenadas": {
+        "lat": 19.723465541443453,
+        "long": -99.2174080326973
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tepotzotlan_01.jpg/800px-Tepotzotlan_01.jpg",
+      "calificacion": 4.9,
+      "comentarios": []
+    },
+    {
+      "id": 7,
+      "nombre": "Semana Cultural",
+      "localidad": 1,
+      "categoria": 5,
+      "tipo": 42,
+      "subtipo": 43,
+      "jerarquia": 2,
+      "tangible": false,
+      "coordenadas": {
+        "lat": 19.722590976282028,
+        "long": -99.21707530207854
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tepotzotlan_01.jpg/800px-Tepotzotlan_01.jpg",
+      "calificacion": 4.3,
+      "comentarios": []
+    },
+    {
+      "id": 8,
+      "nombre": "Desfile y Festividad del Día de Muertos",
+      "localidad": 1,
+      "categoria": 5,
+      "tipo": 42,
+      "subtipo": 43,
+      "jerarquia": 2,
+      "tangible": false,
+      "coordenadas": {
+        "lat": 19.717720572274636,
+        "long": -99.21253316524054
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tepotzotlan_01.jpg/800px-Tepotzotlan_01.jpg",
+      "calificacion": 3.7,
+      "comentarios": []
+    },
+    {
+      "id": 9,
+      "nombre": "El Ahuehuete de Lanzarote",
+      "localidad": 2,
+      "categoria": 1,
+      "tipo": 2,
+      "subtipo": 3,
+      "jerarquia": 2,
+      "tangible": true,
+      "coordenadas": {
+        "lat": 19.716148409580907,
+        "long": -99.20524429665643
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tepotzotlan_01.jpg/800px-Tepotzotlan_01.jpg",
+      "calificacion": 3.7,
+      "comentarios": []
+    },
+    {
+      "id": 10,
+      "nombre": "Parque Ecoturístico El Axolotl",
+      "localidad": 2,
+      "categoria": 2,
+      "tipo": 12,
+      "subtipo": 13,
+      "jerarquia": 2,
+      "tangible": true,
+      "coordenadas": {
+        "lat": 19.730132577107195,
+        "long": -99.21108407086582
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 4.9,
+      "comentarios": []
+    },
+    {
+      "id": 11,
+      "nombre": "Sierra de Tepotzotlán",
+      "localidad": 5,
+      "categoria": 1,
+      "tipo": 2,
+      "subtipo": 3,
+      "jerarquia": 3,
+      "tangible": true,
+      "coordenadas": {
+        "lat": 19.714698856998165,
+        "long": -99.21130537389617
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tepotzotlan_01.jpg/800px-Tepotzotlan_01.jpg",
+      "calificacion": 4.1,
+      "comentarios": []
+    },
+    {
+      "id": 12,
+      "nombre": "Sendero Interpretativo 'El Pino'",
+      "localidad": 5,
+      "categoria": 1,
+      "tipo": 2,
+      "subtipo": 3,
+      "jerarquia": 3,
+      "tangible": true,
+      "coordenadas": {
+        "lat": 19.72303162357422,
+        "long": -99.20300295211057
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tepotzotlan_01.jpg/800px-Tepotzotlan_01.jpg",
+      "calificacion": 4.9,
+      "comentarios": []
+    },
+    {
+      "id": 13,
+      "nombre": "Mirador de Santiago",
+      "localidad": 5,
+      "categoria": 1,
+      "tipo": 2,
+      "subtipo": 3,
+      "jerarquia": 3,
+      "tangible": true,
+      "coordenadas": {
+        "lat": 19.716078655378375,
+        "long": -99.21250515850478
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tepotzotlan_01.jpg/800px-Tepotzotlan_01.jpg",
+      "calificacion": 3.3,
+      "comentarios": []
+    },
+    {
+      "id": 14,
+      "nombre": "Mercado de Santiago Cuautlalpan",
+      "localidad": 5,
+      "categoria": 3,
+      "tipo": 26,
+      "subtipo": 27,
+      "jerarquia": 2,
+      "tangible": true,
+      "coordenadas": {
+        "lat": 19.719077389123523,
+        "long": -99.21265844340151
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tepotzotlan_01.jpg/800px-Tepotzotlan_01.jpg",
+      "calificacion": 4.1,
+      "comentarios": []
+    },
+    {
+      "id": 15,
+      "nombre": "Fiesta de Santiago Apóstol",
+      "localidad": 5,
+      "categoria": 5,
+      "tipo": 42,
+      "subtipo": 44,
+      "jerarquia": 2,
+      "tangible": false,
+      "coordenadas": {
+        "lat": 19.72656379982544,
+        "long": -99.20298012570285
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tepotzotlan_01.jpg/800px-Tepotzotlan_01.jpg",
+      "calificacion": 3.1,
+      "comentarios": []
+    },
+    {
+      "id": 16,
+      "nombre": "Parque Ecológico Xochitla",
+      "localidad": 1,
+      "categoria": 1,
+      "tipo": 2,
+      "subtipo": 6,
+      "jerarquia": 4,
+      "tangible": true,
+      "coordenadas": {
+        "lat": 19.727787644430926,
+        "long": -99.21436945210232
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 3.2,
+      "comentarios": []
+    },
+    {
+      "id": 17,
+      "nombre": "Balneario El Arenal",
+      "localidad": 6,
+      "categoria": 1,
+      "tipo": 2,
+      "subtipo": 6,
+      "jerarquia": 2,
+      "tangible": true,
+      "coordenadas": {
+        "lat": 19.71860289380018,
+        "long": -99.1999038874605
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 4.1,
+      "comentarios": []
+    },
+    {
+      "id": 18,
+      "nombre": "Iglesia de San Mateo Xoloc",
+      "localidad": 4,
+      "categoria": 2,
+      "tipo": 12,
+      "subtipo": 18,
+      "jerarquia": 3,
+      "tangible": true,
+      "coordenadas": {
+        "lat": 19.727166387079734,
+        "long": -99.20945059278147
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1548625361-99a37e583b23?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 3.4,
+      "comentarios": []
+    },
+    {
+      "id": 19,
+      "nombre": "Fiesta de San Mateo Xoloc",
+      "localidad": 4,
+      "categoria": 5,
+      "tipo": 42,
+      "subtipo": 44,
+      "jerarquia": 2,
+      "tangible": false,
+      "coordenadas": {
+        "lat": 19.720543808781752,
+        "long": -99.20433983631612
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tepotzotlan_01.jpg/800px-Tepotzotlan_01.jpg",
+      "calificacion": 4.2,
+      "comentarios": []
+    },
+    {
+      "id": 20,
+      "nombre": "Temazcal San Miguel",
+      "localidad": 8,
+      "categoria": 1,
+      "tipo": 2,
+      "subtipo": 7,
+      "jerarquia": 2,
+      "tangible": true,
+      "coordenadas": {
+        "lat": 19.71598736228359,
+        "long": -99.20320524627947
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tepotzotlan_01.jpg/800px-Tepotzotlan_01.jpg",
+      "calificacion": 4.1,
+      "comentarios": []
+    },
+    {
+      "id": 21,
+      "nombre": "Fiesta Patronal de San Miguel Arcángel",
+      "localidad": 8,
+      "categoria": 5,
+      "tipo": 42,
+      "subtipo": 44,
+      "jerarquia": 2,
+      "tangible": false,
+      "coordenadas": {
+        "lat": 19.731244324168475,
+        "long": -99.20368353445326
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tepotzotlan_01.jpg/800px-Tepotzotlan_01.jpg",
+      "calificacion": 4,
+      "comentarios": []
+    },
+    {
+      "id": 22,
+      "nombre": "Parque Ecoturístico Abekany",
+      "localidad": 2,
+      "categoria": 1,
+      "tipo": 2,
+      "subtipo": 6,
+      "jerarquia": 2,
+      "tangible": true,
+      "coordenadas": {
+        "lat": 19.72377252200411,
+        "long": -99.21823682571413
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 4.6,
+      "comentarios": []
+    },
+    {
+      "id": 23,
+      "nombre": "Taller de Conservación Ambiental",
+      "localidad": 2,
+      "categoria": 4,
+      "tipo": 47,
+      "subtipo": 52,
+      "jerarquia": 2,
+      "tangible": true,
+      "coordenadas": {
+        "lat": 19.731475346052832,
+        "long": -99.20021106572074
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tepotzotlan_01.jpg/800px-Tepotzotlan_01.jpg",
+      "calificacion": 3.9,
+      "comentarios": []
+    }
+  ],
+  "hoteles": [
+    {
+      "id": 1,
+      "nombre": "Cabaña Club Campestre Vitela",
+      "ubicacion": "Guadalupe Victoria No. 65, Cañada de Cisneros",
+      "tipo_hotel": 1,
+      "categoria": 6,
+      "capacidad": 144,
+      "coordenadas": {
+        "lat": 19.715278268798357,
+        "long": -99.21401489435432
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tepotzotlan_01.jpg/800px-Tepotzotlan_01.jpg",
+      "calificacion": 4.7,
+      "comentarios": []
+    },
+    {
+      "id": 2,
+      "nombre": "Abekany Camp",
+      "ubicacion": "Carretera Arcos del Sitio-Dolores Km 5, Cañada de Cisneros",
+      "tipo_hotel": 5,
+      "categoria": 6,
+      "capacidad": 248,
+      "coordenadas": {
+        "lat": 19.724353907647654,
+        "long": -99.20373824408341
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tepotzotlan_01.jpg/800px-Tepotzotlan_01.jpg",
+      "calificacion": 4.4,
+      "comentarios": []
+    },
+    {
+      "id": 3,
+      "nombre": "Arcos del Sitio",
+      "ubicacion": "Carretera Arcos del Sitio, Cañada de Cisneros",
+      "tipo_hotel": 5,
+      "categoria": 6,
+      "capacidad": 56,
+      "coordenadas": {
+        "lat": 19.729963988520304,
+        "long": -99.21378568122061
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tepotzotlan_01.jpg/800px-Tepotzotlan_01.jpg",
+      "calificacion": 4.2,
+      "comentarios": []
+    },
+    {
+      "id": 4,
+      "nombre": "Montunfa",
+      "ubicacion": "Cañada de Cisneros, calle principal 100m del panteón B. Santa Rita El Alto",
+      "tipo_hotel": 5,
+      "categoria": 6,
+      "capacidad": 60,
+      "coordenadas": {
+        "lat": 19.728072901141818,
+        "long": -99.20134933156295
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tepotzotlan_01.jpg/800px-Tepotzotlan_01.jpg",
+      "calificacion": 3.3,
+      "comentarios": []
+    },
+    {
+      "id": 5,
+      "nombre": "Axolotl",
+      "ubicacion": "Calle Juan de la Barrera No.7 B. Santa Rita El Bajo, Cañada de Cisneros",
+      "tipo_hotel": 5,
+      "categoria": 6,
+      "capacidad": 80,
+      "coordenadas": {
+        "lat": 19.72352423000162,
+        "long": -99.21330278704048
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tepotzotlan_01.jpg/800px-Tepotzotlan_01.jpg",
+      "calificacion": 4.9,
+      "comentarios": []
+    },
+    {
+      "id": 6,
+      "nombre": "El Ahuehuete de Lanzarote",
+      "ubicacion": "Desviación a Lanzarote Km 23 carretera secundaria No. 5",
+      "tipo_hotel": 5,
+      "categoria": 6,
+      "capacidad": 100,
+      "coordenadas": {
+        "lat": 19.72979150582234,
+        "long": -99.20833535075714
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tepotzotlan_01.jpg/800px-Tepotzotlan_01.jpg",
+      "calificacion": 4.2,
+      "comentarios": []
+    },
+    {
+      "id": 7,
+      "nombre": "Hotel Finca Mexicana",
+      "ubicacion": "Calle San Francisco No. 12, Santiago Cuautlalpan",
+      "tipo_hotel": 2,
+      "categoria": 2,
+      "capacidad": 70,
+      "coordenadas": {
+        "lat": 19.727431806543606,
+        "long": -99.20641663644629
+      },
+      "horarios": {
+        "lunes": "00:00 - 23:59",
+        "domingo": "00:00 - 23:59"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 3.5,
+      "comentarios": []
+    },
+    {
+      "id": 8,
+      "nombre": "Hotel Finca Pelanchito",
+      "ubicacion": "Calle Netzahualcóyotl s/n, Santiago Cuautlalpan",
+      "tipo_hotel": 2,
+      "categoria": 2,
+      "capacidad": 10,
+      "coordenadas": {
+        "lat": 19.725463264596655,
+        "long": -99.21032463704091
+      },
+      "horarios": {
+        "lunes": "00:00 - 23:59",
+        "domingo": "00:00 - 23:59"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 4.8,
+      "comentarios": []
+    },
+    {
+      "id": 9,
+      "nombre": "Hotel Principal",
+      "ubicacion": "Calle Eva Samano de López Mateos No. 7, San Martín",
+      "tipo_hotel": 2,
+      "categoria": 3,
+      "capacidad": 50,
+      "coordenadas": {
+        "lat": 19.725922689295885,
+        "long": -99.21324306291042
+      },
+      "horarios": {
+        "lunes": "00:00 - 23:59",
+        "domingo": "00:00 - 23:59"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 3.9,
+      "comentarios": []
+    },
+    {
+      "id": 10,
+      "nombre": "Hotel Pepe’s & RV Park",
+      "ubicacion": "Av. Eva Samano de López Mateos 62, San Martín",
+      "tipo_hotel": 2,
+      "categoria": 3,
+      "capacidad": 50,
+      "coordenadas": {
+        "lat": 19.71955766957764,
+        "long": -99.20996145469672
+      },
+      "horarios": {
+        "lunes": "00:00 - 23:59",
+        "domingo": "00:00 - 23:59"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 4.9,
+      "comentarios": []
+    },
+    {
+      "id": 11,
+      "nombre": "Hotel Posada San José",
+      "ubicacion": "Calle Plaza Virreinal No. 13, San Martín",
+      "tipo_hotel": 2,
+      "categoria": 3,
+      "capacidad": 20,
+      "coordenadas": {
+        "lat": 19.714449909414032,
+        "long": -99.20627443725984
+      },
+      "horarios": {
+        "lunes": "00:00 - 23:59",
+        "domingo": "00:00 - 23:59"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 3.7,
+      "comentarios": []
+    },
+    {
+      "id": 12,
+      "nombre": "Hotel Boutique Puerta Al Virreinato",
+      "ubicacion": "Av. Licenciado Benito Juárez, San Martín",
+      "tipo_hotel": 3,
+      "categoria": 2,
+      "capacidad": 20,
+      "coordenadas": {
+        "lat": 19.725036468844916,
+        "long": -99.21602078274286
+      },
+      "horarios": {
+        "lunes": "00:00 - 23:59",
+        "domingo": "00:00 - 23:59"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 3.5,
+      "comentarios": []
+    },
+    {
+      "id": 13,
+      "nombre": "Posada Familiar García",
+      "ubicacion": "Barrio San Martín, Libramiento Sur s/n",
+      "tipo_hotel": 4,
+      "categoria": 3,
+      "capacidad": 60,
+      "coordenadas": {
+        "lat": 19.7237090169105,
+        "long": -99.19881840674302
+      },
+      "horarios": {
+        "lunes": "00:00 - 23:59",
+        "domingo": "00:00 - 23:59"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 3.2,
+      "comentarios": []
+    },
+    {
+      "id": 14,
+      "nombre": "Posada Casa San Juan",
+      "ubicacion": "Av. Insurgentes No. 8, San Martín",
+      "tipo_hotel": 4,
+      "categoria": 3,
+      "capacidad": 50,
+      "coordenadas": {
+        "lat": 19.719916246696968,
+        "long": -99.20900489364817
+      },
+      "horarios": {
+        "lunes": "00:00 - 23:59",
+        "domingo": "00:00 - 23:59"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 4.9,
+      "comentarios": []
+    },
+    {
+      "id": 15,
+      "nombre": "Posada El Sol",
+      "ubicacion": "Av. Insurgentes No. 14 esquina Mariano Galván",
+      "tipo_hotel": 4,
+      "categoria": 2,
+      "capacidad": 35,
+      "coordenadas": {
+        "lat": 19.72762105977661,
+        "long": -99.1988574441884
+      },
+      "horarios": {
+        "lunes": "00:00 - 23:59",
+        "domingo": "00:00 - 23:59"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 4.5,
+      "comentarios": []
+    },
+    {
+      "id": 16,
+      "nombre": "Hotel Las Fuentes",
+      "ubicacion": "Cda. Matamoros 10, Tlacateco",
+      "tipo_hotel": 2,
+      "categoria": 2,
+      "capacidad": 20,
+      "coordenadas": {
+        "lat": 19.72115228902995,
+        "long": -99.21196004464689
+      },
+      "horarios": {
+        "lunes": "00:00 - 23:59",
+        "domingo": "00:00 - 23:59"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 3.5,
+      "comentarios": []
+    },
+    {
+      "id": 17,
+      "nombre": "Posada San Francisco",
+      "ubicacion": "C. Mariano Galván Rivera 10, Texcacoa",
+      "tipo_hotel": 4,
+      "categoria": 4,
+      "capacidad": 30,
+      "coordenadas": {
+        "lat": 19.731926650200336,
+        "long": -99.20701695212006
+      },
+      "horarios": {
+        "lunes": "00:00 - 23:59",
+        "domingo": "00:00 - 23:59"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 4.2,
+      "comentarios": []
+    },
+    {
+      "id": 18,
+      "nombre": "Hotel Hacienda Real del Parque",
+      "ubicacion": "Av. Lic. Benito Juárez 35, Texcacoa",
+      "tipo_hotel": 2,
+      "categoria": 3,
+      "capacidad": 30,
+      "coordenadas": {
+        "lat": 19.718512995275777,
+        "long": -99.21441507892486
+      },
+      "horarios": {
+        "lunes": "00:00 - 23:59",
+        "domingo": "00:00 - 23:59"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 4.4,
+      "comentarios": []
+    },
+    {
+      "id": 19,
+      "nombre": "Hotel Mansión Tepotzotlán",
+      "ubicacion": "C. Mariano Galván Rivera 35, Tlacateco",
+      "tipo_hotel": 2,
+      "categoria": 5,
+      "capacidad": 20,
+      "coordenadas": {
+        "lat": 19.72148085038113,
+        "long": -99.21716219998908
+      },
+      "horarios": {
+        "lunes": "00:00 - 23:59",
+        "domingo": "00:00 - 23:59"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 3.7,
+      "comentarios": []
+    },
+    {
+      "id": 20,
+      "nombre": "Hotel Boutique El Refugio",
+      "ubicacion": "24 de febrero, Santiago Cuautlalpan",
+      "tipo_hotel": 3,
+      "categoria": 4,
+      "capacidad": 15,
+      "coordenadas": {
+        "lat": 19.716426899946903,
+        "long": -99.20943938281441
+      },
+      "horarios": {
+        "lunes": "00:00 - 23:59",
+        "domingo": "00:00 - 23:59"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 4.9,
+      "comentarios": []
+    },
+    {
+      "id": 21,
+      "nombre": "Campamento Xacalli",
+      "ubicacion": "Circuito Duendes No. 98, Lomas de Santa Bertha",
+      "tipo_hotel": 5,
+      "categoria": 3,
+      "capacidad": 150,
+      "coordenadas": {
+        "lat": 19.72156862897476,
+        "long": -99.20024683178453
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tepotzotlan_01.jpg/800px-Tepotzotlan_01.jpg",
+      "calificacion": 4.4,
+      "comentarios": []
+    },
+    {
+      "id": 22,
+      "nombre": "Posada Santander",
+      "ubicacion": "Av. Insurgentes 62, San Mateo Xoloc",
+      "tipo_hotel": 4,
+      "categoria": 3,
+      "capacidad": 30,
+      "coordenadas": {
+        "lat": 19.71803616956066,
+        "long": -99.20564080222468
+      },
+      "horarios": {
+        "lunes": "00:00 - 23:59",
+        "domingo": "00:00 - 23:59"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 3.6,
+      "comentarios": []
+    },
+    {
+      "id": 23,
+      "nombre": "Hotel Paraíso",
+      "ubicacion": "Av. José López Portillo s/n, San Mateo",
+      "tipo_hotel": 2,
+      "categoria": 6,
+      "capacidad": 50,
+      "coordenadas": {
+        "lat": 19.718979061568422,
+        "long": -99.20725635683807
+      },
+      "horarios": {
+        "lunes": "00:00 - 23:59",
+        "domingo": "00:00 - 23:59"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 3.2,
+      "comentarios": []
+    },
+    {
+      "id": 24,
+      "nombre": "Hotel Boutique en Capula",
+      "ubicacion": "José Ma. Pino Suarez 4, Capula",
+      "tipo_hotel": 3,
+      "categoria": 4,
+      "capacidad": 45,
+      "coordenadas": {
+        "lat": 19.71727095697022,
+        "long": -99.19883223381133
+      },
+      "horarios": {
+        "lunes": "00:00 - 23:59",
+        "domingo": "00:00 - 23:59"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 3.9,
+      "comentarios": []
+    },
+    {
+      "id": 25,
+      "nombre": "Hotel Finca Las Hortensias",
+      "ubicacion": "Hortensia s/n, Tepotzotlán",
+      "tipo_hotel": 2,
+      "categoria": 3,
+      "capacidad": 52,
+      "coordenadas": {
+        "lat": 19.729895630309805,
+        "long": -99.21838702585617
+      },
+      "horarios": {
+        "lunes": "00:00 - 23:59",
+        "domingo": "00:00 - 23:59"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 3.1,
+      "comentarios": []
+    },
+    {
+      "id": 26,
+      "nombre": "Hotel San Juan Bautista Tuxtepec",
+      "ubicacion": "Manzana 010, El Trébol",
+      "tipo_hotel": 2,
+      "categoria": 3,
+      "capacidad": 30,
+      "coordenadas": {
+        "lat": 19.730517508113433,
+        "long": -99.2146096930079
+      },
+      "horarios": {
+        "lunes": "00:00 - 23:59",
+        "domingo": "00:00 - 23:59"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 3,
+      "comentarios": []
+    },
+    {
+      "id": 27,
+      "nombre": "Hotel El Pecas",
+      "ubicacion": "Calle Sor Juana Inés de la Cruz, Col. Ricardo Flores Magón",
+      "tipo_hotel": 2,
+      "categoria": 3,
+      "capacidad": 15,
+      "coordenadas": {
+        "lat": 19.72846299109974,
+        "long": -99.21719125588506
+      },
+      "horarios": {
+        "lunes": "00:00 - 23:59",
+        "domingo": "00:00 - 23:59"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 4.8,
+      "comentarios": []
+    },
+    {
+      "id": 28,
+      "nombre": "Posada Mágica Jenny",
+      "ubicacion": "Manzana 006, Ricardo Flores Magón",
+      "tipo_hotel": 4,
+      "categoria": 3,
+      "capacidad": 15,
+      "coordenadas": {
+        "lat": 19.72105605925638,
+        "long": -99.21403204560711
+      },
+      "horarios": {
+        "lunes": "00:00 - 23:59",
+        "domingo": "00:00 - 23:59"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 3.7,
+      "comentarios": []
+    },
+    {
+      "id": 29,
+      "nombre": "Posada Arny",
+      "ubicacion": "Venustiano Carranza 4, Ricardo Flores Magón",
+      "tipo_hotel": 4,
+      "categoria": 3,
+      "capacidad": 20,
+      "coordenadas": {
+        "lat": 19.72300966655606,
+        "long": -99.21207440053394
+      },
+      "horarios": {
+        "lunes": "00:00 - 23:59",
+        "domingo": "00:00 - 23:59"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 4.9,
+      "comentarios": []
+    },
+    {
+      "id": 30,
+      "nombre": "Hostal Casa Toscana",
+      "ubicacion": "Av. Profa. Ma Dolores Trejo 56, Ricardo Flores Magón",
+      "tipo_hotel": 5,
+      "categoria": 3,
+      "capacidad": 15,
+      "coordenadas": {
+        "lat": 19.712459911112674,
+        "long": -99.21804271764945
+      },
+      "horarios": {
+        "lunes": "09:00 - 18:00",
+        "domingo": "10:00 - 16:00"
+      },
+      "img_profile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tepotzotlan_01.jpg/800px-Tepotzotlan_01.jpg",
+      "calificacion": 4,
+      "comentarios": []
+    },
+    {
+      "id": 31,
+      "nombre": "Posada Colín",
+      "ubicacion": "Manzana 022, Texcacoa",
+      "tipo_hotel": 4,
+      "categoria": 3,
+      "capacidad": 20,
+      "coordenadas": {
+        "lat": 19.72894531831076,
+        "long": -99.20656030892609
+      },
+      "horarios": {
+        "lunes": "00:00 - 23:59",
+        "domingo": "00:00 - 23:59"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 3.1,
+      "comentarios": []
+    },
+    {
+      "id": 32,
+      "nombre": "Posada Mayin",
+      "ubicacion": "Del Balneario No. 6, Texcacoa",
+      "tipo_hotel": 4,
+      "categoria": 2,
+      "capacidad": 10,
+      "coordenadas": {
+        "lat": 19.72601906300603,
+        "long": -99.20728642950061
+      },
+      "horarios": {
+        "lunes": "00:00 - 23:59",
+        "domingo": "00:00 - 23:59"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 4,
+      "comentarios": []
+    },
+    {
+      "id": 33,
+      "nombre": "Gran Hotel Real",
+      "ubicacion": "Av. Lic. Benito Juárez 35, Texcacoa",
+      "tipo_hotel": 2,
+      "categoria": 3,
+      "capacidad": 25,
+      "coordenadas": {
+        "lat": 19.715236048502263,
+        "long": -99.21396603244061
+      },
+      "horarios": {
+        "lunes": "00:00 - 23:59",
+        "domingo": "00:00 - 23:59"
+      },
+      "img_profile": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+      "calificacion": 4.6,
+      "comentarios": []
+    }
+  ],
+  "alimentos": [],
+  "pueblos": []
+}

@@ -5,7 +5,7 @@ import DatosInfo from '@/components/perfil/user/profile/datos'
 import PerfilAtributos from '@/components/perfil/user/profile/perfilAtributos'
 import AtributosCarousel from '@/components/perfil/user/profile/AtributosCarousel'
 import Card from '@/components/perfil/user/profile/cardCifra'
-import {bajarUsuarioInfo} from '@/services/bajarUsuarioInfo'
+import { bajarUsuarioInfo } from '@/services/bajarUsuarioInfo'
 import { subirInformacionInfo } from '@/services/subirInformacionInfo'
 
 
@@ -26,6 +26,7 @@ const Perfil = () => {
   const [modalAbierto, setModalAbierto] = useState(false);
   const [Editar, setEditar] = useState(false);
   const [formData, setFormData] = useState<any>({});
+  const [notification, setNotification] = useState<{ type: 'success' | 'error', message: string } | null>(null);
 
   useEffect(() => {
     if (userInfo.userData) {
@@ -73,21 +74,23 @@ const Perfil = () => {
   };
 
   const handleGuardar = async () => {
-    console.log('💾 Guardando datos:', formData);
+    setNotification(null);
     try {
       await subirInformacionInfo(userInfo.userId, formData);
-      alert("Información guardada exitosamente");
+      setNotification({ type: 'success', message: '¡Información guardada exitosamente!' });
       setEditar(false);
+
       const data = await bajarUsuarioInfo();
       setUserInfo(data);
     } catch (err) {
-      console.error('Error al guardar información:', err);
-      alert("Error al guardar información");
+      setNotification({ type: 'error', message: 'Error al guardar información. Inténtalo de nuevo.' });
     }
+
+    setTimeout(() => setNotification(null), 3000);
   };
 
   const handleCancelar = () => {
-    setFormData({ ...userInfo.userData }); 
+    setFormData({ ...userInfo.userData });
     setEditar(false);
   };
 
@@ -101,7 +104,7 @@ const Perfil = () => {
         <button
           onClick={Editar ? handleGuardar : handleEditar}
           // onClick={handleGuardar}
-          className={`sm:absolute    ${Editar? "border-2 border-primary text-primary hover:bg-blue-200" : "bg-primary text-white hover:bg-primary-strong" }  cursor-pointer font-medium rounded-lg text-sm px-5 py-2.5 text-center`}
+          className={`sm:absolute    ${Editar ? "border-2 border-primary text-primary hover:bg-blue-200" : "bg-primary text-white hover:bg-primary-strong"}  cursor-pointer font-medium rounded-lg text-sm px-5 py-2.5 text-center`}
           type="button"
         >
           {Editar ? "Guardar cambios" : "Editar perfil"}
@@ -109,7 +112,7 @@ const Perfil = () => {
         {Editar && (
           <button
             onClick={handleCancelar}
-            className={`sm:absolute top-20  ${Editar? "border-2 border-background bg-red-600 text-white hover:bg-red-500" : "bg-red-600 text-white hover:bg-primary-strong" }  cursor-pointer font-medium rounded-lg text-sm px-5 py-2.5 text-center`}
+            className={`sm:absolute top-20  ${Editar ? "border-2 border-background bg-red-600 text-white hover:bg-red-500" : "bg-red-600 text-white hover:bg-primary-strong"}  cursor-pointer font-medium rounded-lg text-sm px-5 py-2.5 text-center`}
             type="button"
           >
             Cancelar
@@ -128,14 +131,19 @@ const Perfil = () => {
         )} */}
 
 
-      <div className='flex'>
-      <DatosInfo
-        img={userInfo.userData?.img || "/user/img_usuario.png"}
-        rol={userInfo.role}
-        editable={Editar}
-        formData={formData}
-        setFormData={setFormData}
-      />
+      <div className='flex flex-col'>
+        {notification && (
+          <div className={`p-4 mb-4 rounded-lg text-center font-bold text-white ${notification.type === 'success' ? 'bg-green-500' : 'bg-red-500'}`}>
+            {notification.message}
+          </div>
+        )}
+        <DatosInfo
+          img={userInfo.userData?.img || "/user/img_usuario.png"}
+          rol={userInfo.role}
+          editable={Editar}
+          formData={formData}
+          setFormData={setFormData}
+        />
 
 
       </div>
@@ -161,42 +169,35 @@ const Perfil = () => {
         </div>
 
         <div className='flex flex-col w-full lg:w-1/2 mt-5 lg:mt-0'>
-          
+
           <h2 className="text-2xl font-bold mb-5">Cifras de Usuario</h2>
           {/* cards de cifras */}
           <div className='flex flex-col md:flex-row gap-5'>
-            <Card 
-              title="Total de ventas" 
-              value="$12,345" 
-              className="border-l-4 border-primary" 
+            <Card
+              title="Rutas Planeadas"
+              value="3"
+              className="border-l-4 border-primary"
             />
-            <Card 
-              title="Total de ventas" 
-              value="$12,345" 
-              className="border-l-4 border-primary" 
+            <Card
+              title="Lugares Favoritos"
+              value="12"
+              className="border-l-4 border-green-500"
             />
-            <Card 
-              title="Total de ventas" 
-              value="$12,345" 
-              className="border-l-4 border-primary" 
+            <Card
+              title="Nivel de Viajero"
+              value="Explorador"
+              className="border-l-4 border-yellow-500"
             />
           </div>
 
           {/* boton de reporte */}
-          <div className='flex justify-start mt-5'>
-            <button 
-              className="text-white bg-primary cursor-pointer hover:bg-primary-strong focus:ring-4 font-medium rounded-lg text-sm px-5 py-2.5 text-center"
-              type="button"
-            >
-              Generar reporte de usaurio
-            </button>
-          </div>
+
 
         </div>
 
       </div>
 
-      <PerfilAtributos 
+      <PerfilAtributos
         atributos={userInfo.atributos || []}
         isOpen={modalAbierto}
         onClose={toggleModal}
@@ -206,7 +207,7 @@ const Perfil = () => {
 
         <div className='flex items-center justify-between mb-10'>
           <h2 className="text-2xl font-bold">Mis Preferencias</h2>
-          <button 
+          <button
             onClick={toggleModal}
             className="text-white bg-primary cursor-pointer hover:bg-primary-strong focus:ring-4 font-medium rounded-lg text-sm px-5 py-2.5 text-center"
             type="button"

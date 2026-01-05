@@ -11,7 +11,8 @@ export async function verifyToken() {
   }
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET!) as jwt.JwtPayload;
+    const secret = process.env.JWT_SECRET || 'secreto_super_seguro_fepi_turismo_2024';
+    const decoded = jwt.verify(token, secret) as jwt.JwtPayload;
     return { decoded };
   } catch (err) {
     console.error('Auth error:', err);

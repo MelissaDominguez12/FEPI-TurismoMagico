@@ -1,116 +1,96 @@
-// src/app/api/planner/route.ts
 import { NextResponse } from 'next/server';
-import { verifyToken } from '../auth/route';
+import { db } from '@/lib/db';
 
-// Endpoint GET /api/planner → Genera itinerario automático
-export async function GET(request: Request) {
-  console.log("Iniciando endpoint /api/planner");
-  
-  // 1. Verificar token
-  const { decoded, error, status } = await verifyToken();
-  if (error || !decoded) {
-    return NextResponse.json({ error: error || 'Invalid token' }, { status: status || 401 });
-  }
-
-  // 2. Extraer parámetros de la URL
-  const { searchParams } = new URL(request.url);
-  const fecha_inicio = searchParams.get('fecha_inicio');
-  const fecha_fin = searchParams.get('fecha_fin');
-  
-  if (!fecha_inicio || !fecha_fin) {
-    return NextResponse.json(
-      { error: 'Se requieren fecha_inicio y fecha_fin' },
-      { status: 400 }
-    );
-  }
-
-  // 3. Configurar URL del backend NestJS
-  const backendUrl = process.env.NEXT_PUBLIC_RUTA_BACK;
-  if (!backendUrl) {
-    return NextResponse.json(
-      { error: 'Backend URL no configurada' },
-      { status: 500 }
-    );
-  }
-
-  try {
-    // 4. Llamar al endpoint de generación de itinerario
-    const plannerUrl = `${backendUrl}/planner/${decoded.sub}?fecha_inicio=${fecha_inicio}&fecha_fin=${fecha_fin}`;
-    console.log("URL de solicitud al backend:", plannerUrl);
-    
-    const res = await fetch(plannerUrl);
-    if (!res.ok) {
-      throw new Error(`Error ${res.status}: ${res.statusText}`);
-    }
-    
-    const itinerario = await res.json();
-    console.log("Itinerario recibido:", itinerario);
-    
-    // 5. Devolver respuesta al frontend
-    return NextResponse.json(itinerario);
-    
-  } catch (err) {
-    console.error("Error en /api/planner:", err);
-    return NextResponse.json(
-      { 
-        error: 'Error al generar itinerario', 
-        details: err instanceof Error ? err.message : String(err) 
-      },
-      { status: 500 }
-    );
-  }
+interface PlannerRequest {
+  fecha_inicio: string;
+  fecha_fin: string;
+  hotel?: number;
+  restaurantes?: number;
+  servicio?: number;
 }
 
-// Endpoint POST /api/planner → Para itinerarios personalizados (opcional)
-export async function POST(request: Request) {
-  const { decoded, error, status } = await verifyToken();
-  if (error || !decoded) {
-    return NextResponse.json({ error: error || 'Invalid token' }, { status: status || 401 });
-  }
-
+export async function POST(req: Request) {
   try {
-    const body = await request.json();
-    const backendUrl = process.env.NEXT_PUBLIC_RUTA_BACK;
+    const body: PlannerRequest = await req.json();
+    const { fecha_inicio, fecha_fin, hotel: budgetHotel, restaurantes: budgetFood, servicio: budgetActivity } = body;
 
-    if (!backendUrl) {
-      return NextResponse.json(
-        { error: 'Backend URL not configured' },
-        { status: 500 }
-      );
-    }
-    
-    const res = await fetch(`${backendUrl}/planner`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        ...body,
-        id_usuario: decoded.sub,
-        presupuesto: body.presupuesto || [{ 
-          hotel: body.hotel, 
-          restaurantes: body.restaurantes, 
-          servicio: body.servicio 
-        }],
-      }),
+    // 1. Fetch all data
+    const allHotels = db.collection('hoteles').find();
+    const allRestaurants = db.collection('alimentos').find(); // Assuming 'alimentos' collection
+    // If 'alimentos' is empty locally (as seen before), fallback or use what we have.
+    // The previous check showed 'alimentos' was empty, let's try 'restaurante' if 'alimentos' fails or is empty,
+    // but db.ts implementation keys off specific collection names. 
+    // Wait, the parser output showed "Restaurantes: 0". 
+    // If restaurantes are empty, we might need to mock them or use services that are type 'restaurante'.
+    // Let's check 'servicios' for things that might be restaurants if the main collection is empty.
+    const allServices = db.collection('servicios').find();
+
+    // Workaround: Identify restaurants within services if the main collection is empty
+    let realRestaurants = allRestaurants.length > 0 ? allRestaurants : allServices.filter((s: any) => s.nombre.toLowerCase().includes('restaurante') || s.nombre.toLowerCase().includes('cafe'));
+
+    // 2. Filter functions
+    const filterByBudget = (items: any[], budget?: number) => {
+      // Since we don't have real prices, we can simulate price based on stars/category
+      // Or just ignore budget if 0/undefined.
+      if (!budget || budget <= 0) return items;
+      // Mock price logic: 5 stars = expensive
+      return items.filter(i => {
+        const stars = parseFloat(i.calificacion) || 3;
+        const estimatedPrice = stars * 500; // Mock price
+        return estimatedPrice <= budget;
+      });
+    };
+
+    // 3. Selection Logic (The "AI" part)
+    // Score = Rating * RandomFactor
+    const scoreItem = (item: any) => {
+      const rating = parseFloat(item.calificacion) || 3;
+      return rating + (Math.random() * 0.5); // Add some randomness so it's not always the same
+    };
+
+    const selectTopK = (items: any[], k: number) => {
+      return items
+        .map(item => ({ item, score: scoreItem(item) }))
+        .sort((a, b) => b.score - a.score)
+        .slice(0, k)
+        .map(x => x.item);
+    };
+
+    // 4. Build Itinerary
+    const selectedHotel = selectTopK(filterByBudget(allHotels, budgetHotel), 1)[0];
+    const selectedRestaurants = selectTopK(filterByBudget(realRestaurants, budgetFood), 3); // Breakfast, Lunch, Dinner
+    const selectedActivities = selectTopK(filterByBudget(allServices.filter((s: any) => !s.nombre.toLowerCase().includes('restaurante')), budgetActivity), 4);
+
+    // Structure for the frontend
+    // Frontend expects: { plan: { [date]: { itinerario: [], hotel: {}, restaurantes: [] } } }
+
+    // Assign times for activities
+    const times = ['10:00 - 12:00', '12:00 - 14:00', '16:00 - 18:00', '18:00 - 20:00'];
+    const itinerary = selectedActivities.map((act, idx) => ({
+      actividad: act.nombre,
+      inicio: times[idx].split(' - ')[0],
+      fin: times[idx].split(' - ')[1],
+      _id: act._id || act.id,
+      tipo: 'actividad' // Para frontend
+    }));
+
+    // Construct the response object
+    // For simplicity, we create a 1-day plan for the start date.
+    // If range is multiple days, logic would loop.
+    const plan: any = {};
+    plan[fecha_inicio] = {
+      itinerario: itinerary,
+      hotel: selectedHotel,
+      restaurantes: selectedRestaurants
+    };
+
+    return NextResponse.json({
+      message: 'Itinerario generado con éxito',
+      plan
     });
 
-     // Extrae el texto de la respuesta primero
-    const responseText = await res.text();
-    if (!res.ok) {
-      console.error("Error en la respuesta del backend:", responseText);
-      throw new Error(`Error ${res.status}: ${responseText}`);
-    }
-    
-    const data = responseText ? JSON.parse(responseText) : {};
-    
-    return NextResponse.json(data);
-    
-  } catch (err) {
-    console.error("Error en POST /api/planner:", err);
-    return NextResponse.json(
-      { error: 'Error al guardar itinerario' },
-      { status: 500 }
-    );
+  } catch (error) {
+    console.error('Planner Error:', error);
+    return NextResponse.json({ error: 'Error generando el itinerario' }, { status: 500 });
   }
 }

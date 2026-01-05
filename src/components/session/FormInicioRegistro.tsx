@@ -40,36 +40,40 @@ const FormInicioRegistro = () => {
     }));
   };
 
+  const [status, setStatus] = useState<{ type: 'success' | 'error', message: string } | null>(null);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+    setStatus(null); // Limpiar mensajes previos
+
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_RUTA_BACK}/auth/register-usuario`, {
+      const response = await fetch('/api/auth/register-usuario', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(form),
       });
-      // console.log("URL de la API:", `${process.env.NEXT_PUBLIC_RUTA_BACK}/auth/registro-usuario`);
-      // console.log("Datos enviados:", form); 
-  
+
       if (response.ok) {
         const data = await response.json();
-        console.log("Registro exitoso de Usuario:", data);
         // Guardar token en cookies
         Cookies.set('token', data.token);
-        // Redirigir
+
+        setStatus({ type: 'success', message: '¡Registro exitoso! Redirigiendo...' });
+
+        // Redirigir con pequeño delay para leer el mensaje
+        setTimeout(() => {
           router.push('/session/Acceso/Preferencias');
+        }, 1500);
+
       } else {
         const errorData = await response.json();
-        console.error("Error en el registro:", errorData.message);
-        // Mostrar el error en UI
-        alert("Error en el registro: " + errorData.message);
+        setStatus({ type: 'error', message: errorData.error || 'Error al registrar el usuario.' });
       }
     }
     catch (error) {
-      console.error("Error al registrar el usuario:", error);
+      setStatus({ type: 'error', message: 'Error de conexión. Inténtalo más tarde.' });
     }
   };
 
@@ -77,27 +81,18 @@ const FormInicioRegistro = () => {
     <div className="max-w-md mx-auto p-8 rounded-lg">
       <h2 className="text-2xl font-bold mb-6">Regístrate Usuario</h2>
 
-      <div className="flex gap-2 mb-4">
-        <button className="w-full border-text border flex items-center justify-center gap-2 bg-detail py-2 px-4 rounded hover:bg-gray-700">
-          <img src="https://www.svgrepo.com/show/475656/google-color.svg" className="w-5 h-5" alt="Google" />
-          Iniciar sesión con Google
-        </button>
-        <button className="w-full border-text border flex items-center justify-center gap-2 bg-detail py-2 px-4 rounded hover:bg-gray-700">
-          <svg className="w-10 h-10 text-text fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50">
-            <path d="M25,3C12.85,3,3,12.85,3,25c0,11.03,8.125,20.137,18.712,21.728V30.831h-5.443v-5.783h5.443v-3.848 c0-6.371,3.104-9.168,8.399-9.168c2.536,0,3.877,0.188,4.512,0.274v5.048h-3.612c-2.248,0-3.033,2.131-3.033,4.533v3.161h6.588 l-0.894,5.783h-5.694v15.944C38.716,45.318,47,36.137,47,25C47,12.85,37.15,3,25,3z" />
-          </svg>
-          Iniciar sesión con Facebook
-        </button>
-      </div>
 
-      <div className="flex items-center justify-between mb-4">
-        <hr className="w-full border-gray-700" />
-        <span className="text-sm text-gray-400 px-2">o</span>
-        <hr className="w-full border-gray-700" />
-      </div>
+      {status && (
+        <div className={`p-3 mb-4 rounded-lg text-sm font-medium ${status.type === 'success'
+          ? 'bg-green-100 text-green-700 border border-green-200'
+          : 'bg-red-100 text-red-700 border border-red-200'
+          }`}>
+          {status.message}
+        </div>
+      )}
 
       <form onSubmit={handleSubmit}>
-        
+
         {/* campo primer nombre */}
         <label className="block text-sm mb-1" htmlFor="nombre_viajero">Nombre(s)</label>
         <input
@@ -150,7 +145,7 @@ const FormInicioRegistro = () => {
           required
         />
 
-        
+
         {/* Campo contraseña */}
         <label className="block text-sm mb-1" htmlFor="pass_viajero">Contraseña</label>
         <input
@@ -179,7 +174,7 @@ const FormInicioRegistro = () => {
           <option value="otro">Otro</option>
         </select>
 
-        
+
         {/* Campo fecha de nacimiento */}
         <label className="block text-sm mb-1" htmlFor="fecha_nacimiento">Fecha de nacimiento</label>
         <input
@@ -194,7 +189,7 @@ const FormInicioRegistro = () => {
           required
         />
 
-      
+
         {/* Campo teléfono */}
         <label className="block text-sm mb-1" htmlFor="telefono">Teléfono</label>
         <input
@@ -208,7 +203,7 @@ const FormInicioRegistro = () => {
           required
         />
 
-        
+
         {/* Campo Terminos y Politicas */}
         <div className="flex items-start mb-4">
           <input

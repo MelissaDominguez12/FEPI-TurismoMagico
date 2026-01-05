@@ -38,17 +38,26 @@ interface Reserva {
 
 interface Props {
   reservasPorRuta: Record<string, Reserva[]>;
+  setReservasPorRuta: React.Dispatch<React.SetStateAction<Record<string, Reserva[]>>>;
+  showNotification: (msg: string, type: 'success' | 'error' | 'info') => void;
+  requestConfirm: (msg: string, onConfirm: () => void) => void;
 }
 
-const Pagar: React.FC<Props> = ({ reservasPorRuta }) => {
+const Pagar: React.FC<Props> = ({ reservasPorRuta, setReservasPorRuta, showNotification, requestConfirm }) => {
   const [pagos, setPagos] = useState<Pago[]>([]);
   const [devoluciones, setDevoluciones] = useState<Devolucion[]>([]);
-  const [activeTab, setActiveTab] = useState<'pagos' | 'devoluciones'>('pagos');
-  
+  const [activeTab, setActiveTab] = useState<'pagos' | 'devoluciones' | 'pendientes'>('pagos');
+
+  // Tarjetas mock
+  const [tarjetasDisponibles, setTarjetasDisponibles] = useState([
+    { id: 'card_1', numero: '**** **** **** 4242', nombre: 'Visa Principal' },
+    { id: 'card_2', numero: '**** **** **** 5555', nombre: 'Mastercard Viajes' }
+  ]);
+  const [tarjetaSeleccionada, setTarjetaSeleccionada] = useState(tarjetasDisponibles[0].id);
+
   useEffect(() => {
-    // Extraer los pagos de todas las reservas
+    // 1. Calcular Pagos Realizados
     const pagosList: Pago[] = [];
-    
     Object.entries(reservasPorRuta).forEach(([ruta, reservas]) => {
       reservas.forEach(reserva => {
         if (reserva.pago_hecho && reserva.pago) {
@@ -63,43 +72,38 @@ const Pagar: React.FC<Props> = ({ reservasPorRuta }) => {
         }
       });
     });
-    
     setPagos(pagosList);
-    
-    // Generar devoluciones para actividades canceladas que tenían pago
+
+    // 2. Calcular Devoluciones
     const actividadesCanceladas = Object.entries(reservasPorRuta).flatMap(([ruta, reservas]) =>
       reservas
         .filter(r => r.status === 2)
         .map(r => ({ ...r, ruta }))
     );
-    
+
     const nuevasDevoluciones: Devolucion[] = actividadesCanceladas
       .filter(actividad => actividad.pago_hecho && actividad.pago)
       .map(actividad => {
-        // Calcular una fecha de devolución (1-3 días después de la cancelación)
         const fechaCancelacion = actividad.fecha_cancelacion || actividad.fecha_reserva;
         const fechaBase = new Date(fechaCancelacion);
-        const diasAleatorios = Math.floor(Math.random() * 3) + 1; // 1-3 días
+        const diasAleatorios = Math.floor(Math.random() * 3) + 1;
         fechaBase.setDate(fechaBase.getDate() + diasAleatorios);
-        
-        // Determinar estado basado en la fecha (para simular diferentes estados)
+
         const hoy = new Date();
         let estado: 'pendiente' | 'procesada' | 'rechazada';
-        
+
         if (fechaBase > hoy) {
           estado = 'pendiente';
-        } else if (Math.random() > 0.1) { // 90% de probabilidad de ser procesada
+        } else if (Math.random() > 0.1) {
           estado = 'procesada';
         } else {
           estado = 'rechazada';
         }
-        
-        const montoDevolucion = actividad.pago!.monto;
-        
+
         return {
           id: `dev_${actividad.id}_${Date.now().toString().slice(-4)}`,
           id_reserva: actividad.id,
-          monto: montoDevolucion,
+          monto: actividad.pago!.monto,
           fecha: fechaBase.toISOString().split('T')[0],
           estado: estado,
           metodo: actividad.pago!.metodo,
@@ -107,53 +111,122 @@ const Pagar: React.FC<Props> = ({ reservasPorRuta }) => {
           actividad: actividad.id_actividad
         };
       });
-      
+
     setDevoluciones(nuevasDevoluciones);
   }, [reservasPorRuta]);
 
+  const procesarPago = (reservaId: number, monto: number, ruta: string) => {
+    const tarjeta = tarjetasDisponibles.find(t => t.id === tarjetaSeleccionada);
+    if (!tarjeta) {
+      showNotification('Selecciona una tarjeta válida', 'error');
+      return;
+    }
+
+    requestConfirm(`¿Confirmar pago de $${monto} con tarjeta ${tarjeta.numero}?`, () => {
+      setReservasPorRuta(prev => ({
+        ...prev,
+        [ruta]: prev[ruta].map(r => {
+          if (r.id === reservaId) {
+            return {
+              ...r,
+              pago_hecho: true,
+              pago: {
+                id: `pay_${Date.now()}`,
+                monto: monto,
+                metodo: 'tarjeta'
+              }
+            };
+          }
+          return r;
+        })
+      }));
+      showNotification('Pago realizado con éxito', 'success');
+    });
+  };
+
   const getEstadoColor = (estado: string) => {
     switch (estado) {
-      case 'procesada':
-        return 'text-secondary bg-secondary bg-opacity-20';
-      case 'pendiente':
-        return 'text-accent bg-accent bg-opacity-20';
-      case 'rechazada':
-        return 'text-danger bg-danger bg-opacity-20';
-      default:
-        return 'text-text-secondary bg-detail';
+      case 'procesada': return 'text-secondary bg-secondary bg-opacity-20';
+      case 'pendiente': return 'text-accent bg-accent bg-opacity-20';
+      case 'rechazada': return 'text-danger bg-danger bg-opacity-20';
+      default: return 'text-text-secondary bg-detail';
     }
   };
 
   return (
     <div className="pagos-container p-6">
       <h1 className="text-2xl font-bold mb-4 text-text">Mis Pagos y Devoluciones</h1>
-      
-      {/* Tabs para cambiar entre pagos y devoluciones */}
+
+      {/* Tabs */}
       <div className="flex space-x-2 mb-6 xs:flex-col xs:space-x-0 xs:space-y-2">
-        <button 
-          className={`px-4 py-2 rounded-t-lg font-medium transition-colors duration-200 ${
-            activeTab === 'pagos' 
-              ? 'bg-primary text-background' 
-              : 'bg-detail text-text hover:bg-detail-hover'
-          }`}
+        <button
+          className={`px-4 py-2 rounded-t-lg font-medium transition-colors duration-200 ${activeTab === 'pagos' ? 'bg-primary text-background' : 'bg-detail text-text hover:bg-detail-hover'}`}
           onClick={() => setActiveTab('pagos')}
         >
-          Pagos
+          Pagos Realizados
         </button>
-        <button 
-          className={`px-4 py-2 rounded-t-lg font-medium transition-colors duration-200 ${
-            activeTab === 'devoluciones' 
-              ? 'bg-primary text-background' 
-              : 'bg-detail text-text hover:bg-detail-hover'
-          }`}
+        <button
+          className={`px-4 py-2 rounded-t-lg font-medium transition-colors duration-200 ${activeTab === 'pendientes' ? 'bg-primary text-background' : 'bg-detail text-text hover:bg-detail-hover'}`}
+          onClick={() => setActiveTab('pendientes')}
+        >
+          Por Pagar
+        </button>
+        <button
+          className={`px-4 py-2 rounded-t-lg font-medium transition-colors duration-200 ${activeTab === 'devoluciones' ? 'bg-primary text-background' : 'bg-detail text-text hover:bg-detail-hover'}`}
           onClick={() => setActiveTab('devoluciones')}
         >
           Devoluciones
         </button>
       </div>
-      
-      {activeTab === 'pagos' ? (
-        /* Contenido de Pagos */
+
+      {/* Contenido: Pendientes */}
+      {activeTab === 'pendientes' && (
+        <div className="bg-detail p-6 rounded-xl shadow-text mb-6">
+          <h2 className="text-xl font-bold mb-4 text-text">Reservas Pendientes de Pago</h2>
+
+          <div className="mb-4">
+            <label className="block text-sm font-medium text-text mb-2">Seleccionar Tarjeta Registrada:</label>
+            <select
+              value={tarjetaSeleccionada}
+              onChange={(e) => setTarjetaSeleccionada(e.target.value)}
+              className="w-full p-2 rounded bg-background border border-text-secondary text-text"
+            >
+              {tarjetasDisponibles.map(t => (
+                <option key={t.id} value={t.id}>{t.nombre} - {t.numero}</option>
+              ))}
+            </select>
+          </div>
+
+          <div className="space-y-4">
+            {Object.entries(reservasPorRuta).flatMap(([ruta, reservas]) =>
+              reservas.filter(r => r.necesita_pago && !r.pago_hecho && r.status === 1).map(r => (
+                <div key={r.id} className="bg-background p-4 rounded-lg shadow-sm flex justify-between items-center flex-wrap gap-4">
+                  <div>
+                    <h3 className="font-bold text-lg">{r.id_actividad}</h3>
+                    <p className="text-sm text-text-secondary">Ruta: {ruta}</p>
+                    <p className="text-sm">Fecha: {r.fecha_reserva}</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-xl font-bold text-primary mb-2">$500.00 <span className="text-xs font-normal text-text-secondary">(Est.)</span></p>
+                    <button
+                      onClick={() => procesarPago(r.id, 500, ruta)}
+                      className="px-4 py-2 bg-secondary text-white rounded hover:bg-secondary-dark transition shadow-md"
+                    >
+                      Pagar ahora
+                    </button>
+                  </div>
+                </div>
+              ))
+            )}
+            {Object.entries(reservasPorRuta).flatMap(([_, res]) => res).filter(r => r.necesita_pago && !r.pago_hecho && r.status === 1).length === 0 && (
+              <p className="text-center text-text-secondary py-4">No tienes pagos pendientes.</p>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Contenido: Pagos */}
+      {activeTab === 'pagos' && (
         <>
           {pagos.length === 0 ? (
             <div className="text-center p-8 bg-detail rounded-xl shadow-text">
@@ -189,7 +262,7 @@ const Pagar: React.FC<Props> = ({ reservasPorRuta }) => {
               </table>
             </div>
           )}
-          
+
           <div className="mt-8 bg-detail p-4 rounded-lg shadow-text">
             <h2 className="text-lg font-bold mb-2 text-text">Resumen</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 xs:grid-cols-1">
@@ -204,16 +277,18 @@ const Pagar: React.FC<Props> = ({ reservasPorRuta }) => {
               <div className="bg-background p-3 rounded shadow-text">
                 <p className="text-sm text-text-secondary">Último pago</p>
                 <p className="text-xl font-bold text-text">
-                  {pagos.length > 0 
-                    ? new Date(Math.max(...pagos.map(p => new Date(p.fechaPago).getTime()))).toLocaleDateString() 
+                  {pagos.length > 0
+                    ? new Date(Math.max(...pagos.map(p => new Date(p.fechaPago).getTime()))).toLocaleDateString()
                     : '-'}
                 </p>
               </div>
             </div>
           </div>
         </>
-      ) : (
-        /* Contenido de Devoluciones */
+      )}
+
+      {/* Contenido: Devoluciones */}
+      {activeTab === 'devoluciones' && (
         <>
           {devoluciones.length === 0 ? (
             <div className="text-center p-8 bg-detail rounded-xl shadow-text">
@@ -253,7 +328,7 @@ const Pagar: React.FC<Props> = ({ reservasPorRuta }) => {
                   </tbody>
                 </table>
               </div>
-              
+
               <div className="mt-8 bg-detail p-4 rounded-lg shadow-text">
                 <h2 className="text-lg font-bold mb-2 text-text">Resumen de Devoluciones</h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 xs:grid-cols-1">

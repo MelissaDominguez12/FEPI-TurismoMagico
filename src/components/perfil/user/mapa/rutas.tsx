@@ -33,6 +33,9 @@ const RutasBox: React.FC<RutasBoxProps> = ({ servicio, setServicios, locations }
     servicio: false
   });
 
+  const [nombreRuta, setNombreRuta] = useState("");
+  const [notification, setNotification] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
+
   // Función para formatear fechas
   const formatDate = (date: Date): string => {
     const year = date.getFullYear();
@@ -80,7 +83,7 @@ const RutasBox: React.FC<RutasBoxProps> = ({ servicio, setServicios, locations }
     const itinerario = actividadesSeleccionadas.map((actividad, index) => {
       const horarioIndex = index % horariosDisponibles.length;
       const [inicio, fin] = horariosDisponibles[horarioIndex].split(' - ');
-      
+
       return {
         actividad: actividad.name ?? '', // Garantiza que siempre sea string
         inicio,
@@ -156,12 +159,12 @@ const RutasBox: React.FC<RutasBoxProps> = ({ servicio, setServicios, locations }
   const generarItinerarioInteligente = async () => {
     setLoadingItinerario(true);
     setErrorItinerario(null);
-    
+
     try {
       const today = new Date();
       const endDate = new Date(today);
       endDate.setDate(today.getDate());
-      
+
       // const res = await fetch(
       //   `/api/planner?fecha_inicio=${formatDate(today)}&fecha_fin=${formatDate(endDate)}`
       // );
@@ -180,7 +183,7 @@ const RutasBox: React.FC<RutasBoxProps> = ({ servicio, setServicios, locations }
       });
 
       if (!res.ok) throw new Error('Error al obtener itinerario');
-      
+
       const data = await res.json();
       console.log("Respuesta del backend:", data);
       const fechas = Object.keys(data.plan);
@@ -251,52 +254,64 @@ const RutasBox: React.FC<RutasBoxProps> = ({ servicio, setServicios, locations }
     }
   };
 
-const handleGuardar = async () => {
-  const fechaActual = new Date().toISOString().split('T')[0]; // formato YYYY-MM-DD
+  const handleGuardar = async () => {
+    setNotification(null);
 
-  const actividades: Actividad[] = [
-    ...servicio.map(s => ({
-      id: s._id,
-      tipo: s.type === 'restaurante' ? 'alimento' : (s.type === 'hotel' ? 'hotel' : 'servicio') as "alimento" | "hotel" | "servicio",
-      estado: "reserva" as const
-    })),
-    ...itinerario.map(act => ({
-      id: act.actividad, // aquí deberías usar el `_id` si está disponible
-      tipo: "servicio" as const,
-      estado: "reserva" as const
-    }))
-  ];
-
-  const nuevoGuardado: Guardado = {
-    id: `ruta-${Date.now()}`, // ID único temporal
-    status: 'reserva',
-    fecha_guardado: fechaActual,
-    actividades
-  };
-
-  try {
-    const resUser = await fetch('/api/userinfo', { method: 'POST' });
-    const { userId } = await resUser.json();
-
-    const res = await fetch('/api/userinfo/guardar-ruta', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(nuevoGuardado),
-    });
-
-    if (res.ok) {
-      alert("✅ Ruta guardada con éxito.");
-      console.log("Guardado:", nuevoGuardado);
-    } else {
-      const errorData = await res.json();
-      alert("❌ Error al guardar la ruta: " + (errorData.error || "desconocido"));
-      console.error("Error al guardar:", errorData);
+    if (!nombreRuta.trim()) {
+      setNotification({ message: "Por favor, ingresa un nombre para tu ruta.", type: "error" });
+      return;
     }
-  } catch (error) {
-    alert("❌ Error de red o del servidor al guardar la ruta.");
-    console.error("Error inesperado:", error);
-  }
-};
+
+    const fechaActual = new Date().toISOString().split('T')[0]; // formato YYYY-MM-DD
+
+    const actividades: Actividad[] = [
+      ...servicio.map(s => ({
+        id: s._id,
+        nombre: s.name,
+        tipo: s.type === 'restaurante' ? 'alimento' : (s.type === 'hotel' ? 'hotel' : 'servicio') as "alimento" | "hotel" | "servicio",
+        estado: "reserva" as const
+      })),
+      ...itinerario.map(act => ({
+        id: act.actividad, // Idealmente usar un ID real, pero por ahora se usa nombre o lo que venga
+        nombre: act.actividad,
+        tipo: "servicio" as const,
+        estado: "reserva" as const
+      }))
+    ];
+
+    const nuevoGuardado: Guardado = {
+      id: `ruta-${Date.now()}`, // ID único temporal
+      nombre: nombreRuta,
+      status: 'reserva',
+      fecha_guardado: fechaActual,
+      actividades
+    };
+
+    try {
+      const resUser = await fetch('/api/userinfo', { method: 'POST' });
+      // const { userId } = await resUser.json();
+
+      const res = await fetch('/api/userinfo/guardar-ruta', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(nuevoGuardado),
+      });
+
+      if (res.ok) {
+        setNotification({ message: "✅ Ruta guardada con éxito.", type: "success" });
+        // Opcional: limpiar form
+        setNombreRuta("");
+      } else {
+        const errorData = await res.json();
+        setNotification({ message: `❌ Error: ${errorData.error || "desconocido"}`, type: "error" });
+      }
+    } catch (error) {
+      setNotification({ message: "❌ Error de conexión al guardar.", type: "error" });
+    }
+
+    // Auto-ocultar notificación
+    setTimeout(() => setNotification(null), 3000);
+  };
 
 
 
@@ -330,154 +345,160 @@ const handleGuardar = async () => {
   ];
 
   return (
-    <div className='flex flex-col text-text bg-background p-4 h-full'>
+    <div className='flex flex-col text-text bg-background p-4 h-full relative'>
+      {notification && (
+        <div className={`absolute top-0 left-0 right-0 p-3 z-10 text-center font-bold text-sm ${notification.type === 'success' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'
+          }`}>
+          {notification.message}
+        </div>
+      )}
       <h1 className='mb-5 text-xl font-bold'>Planificador de Ruta</h1>
 
-      <div className="grid grid-cols-1 gap-3 mb-4">
-  {filtrosConfig.map(({ key, label }) => (
-    <div key={key} className="flex flex-col gap-2">
-      <button
-        onClick={() => toggleFiltro(key as keyof typeof filtrosActivos)}
-        className={`px-3 cursor-pointer py-1 rounded-full text-sm ${
-          filtrosActivos[key as keyof typeof filtrosActivos]
-            ? 'bg-green-500 text-white'
-            : 'bg-gray-200'
-        }`}
-      >
-        {filtrosActivos[key as keyof typeof filtrosActivos] ? 'Activo' : 'Inactivo'}
-      </button>
-      <div className='flex'>
-        <span>{label}</span>
-      </div>
-      <input
-        type="number"
-        placeholder={`Presupuesto ${label.split(' ')[1].toLowerCase()}`}
-        value={presupuesto[key as keyof typeof presupuesto]}
-        onChange={(e) =>
-          setPresupuesto({
-            ...presupuesto,
-            [key]: Number(e.target.value),
-          })
-        }
-        className="p-2 border rounded"
-        min={filtrosActivos[key as keyof typeof filtrosActivos] ? 0 : undefined}
-        disabled={!filtrosActivos[key as keyof typeof filtrosActivos]}
-      />
-    </div>
-  ))}
-</div>
+      {/* 1. Filtros */}
+      <div className="grid grid-cols-1 gap-3 mb-6">
+        {filtrosConfig.map(({ key, label }) => (
+          <div key={key} className="flex flex-col gap-2">
+            <div className="flex justify-between items-center">
+              <span>{label}</span>
+              <button
+                onClick={() => toggleFiltro(key as keyof typeof filtrosActivos)}
+                className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors ${filtrosActivos[key as keyof typeof filtrosActivos]
+                  ? 'bg-green-500 text-white'
+                  : 'bg-gray-200 text-gray-600'
+                  }`}
+              >
+                {filtrosActivos[key as keyof typeof filtrosActivos] ? 'Activo' : 'Inactivo'}
+              </button>
+            </div>
 
-
-
-      {/* Botón de guardado */}
-      <button 
-        onClick={handleGuardar} 
-        className='bg-primary text-white cursor-pointer p-2 rounded-lg mb-4 hover:bg-primary-dark transition'
-      >
-        Guardar Ruta
-      </button>
-
-      {/* Generadores de ruta */}
-      <div className='flex flex-col gap-3 mb-5'>
-        <div className='flex items-center gap-3'>
-          <button 
-            onClick={generarRutaAleatoria}
-            className='bg-secondary cursor-pointer text-white p-2 rounded-lg hover:bg-secondary-dark transition flex items-center gap-2'
-          >
-            <ArrowPathIcon className='w-4 h-4' />
-            <span>Ruta Aleatoria</span>
-          </button>
-        </div>
-        
-        <div className='flex items-center gap-3'>
-          <button 
-            onClick={generarItinerarioInteligente}
-            className='bg-accent cursor-pointer text-white p-2 rounded-lg hover:bg-accent-dark transition flex items-center gap-2 disabled:opacity-50'
-            disabled={loadingItinerario}
-          >
-            {loadingItinerario ? (
-              <span>Cargando...</span>
-            ) : (
-              <>
-                <ArrowPathIcon className='w-4 h-4' />
-                <span>Itinerario Inteligente</span>
-              </>
+            {filtrosActivos[key as keyof typeof filtrosActivos] && (
+              <input
+                type="number"
+                placeholder={`Presupuesto`}
+                value={presupuesto[key as keyof typeof presupuesto]}
+                onChange={(e) =>
+                  setPresupuesto({
+                    ...presupuesto,
+                    [key]: Number(e.target.value),
+                  })
+                }
+                className="p-2 border rounded text-sm w-full"
+                min={0}
+              />
             )}
-          </button>
-        </div>
-        
+          </div>
+        ))}
+      </div>
+
+      {/* 2. Botones de Generación */}
+      <div className='flex flex-col gap-3 mb-6 border-b pb-6'>
+        <button
+          onClick={generarRutaAleatoria}
+          className='bg-secondary text-white p-3 rounded-lg hover:bg-secondary-dark transition flex justify-center items-center gap-2 font-medium'
+        >
+          <ArrowPathIcon className='w-5 h-5' />
+          <span>Generar Ruta Aleatoria</span>
+        </button>
+
+        <button
+          onClick={generarItinerarioInteligente}
+          className='bg-accent text-white p-3 rounded-lg hover:bg-accent-dark transition flex justify-center items-center gap-2 font-medium disabled:opacity-50'
+          disabled={loadingItinerario}
+        >
+          {loadingItinerario ? (
+            <span>Generando...</span>
+          ) : (
+            <>
+              <ArrowPathIcon className='w-5 h-5' />
+              <span>Generar Itinerario Inteligente</span>
+            </>
+          )}
+        </button>
         {errorItinerario && (
-          <p className='text-red-500 text-sm mt-2'>{errorItinerario}</p>
+          <p className='text-red-500 text-sm text-center'>{errorItinerario}</p>
         )}
       </div>
 
-      {/* Lista de servicios */}
-       {/* Lista combinada del itinerario inteligente */}
-<div className="mt-6">
-  <h2 className='text-lg font-semibold mb-3'>Itinerario Inteligente</h2>
-
-  {/* Hotel */}
-  {servicio.find(s => s.type === 'hotel') && (
-    <div className="mb-4">
-      <h3 className="font-semibold text-md mb-2">🏨 Hospedaje</h3>
-      {servicio
-        .filter(s => s.type === 'hotel')
-        .map((item, index) => (
-          <div key={`${item._id}-${index}`} className="border border-blue-200 bg-blue-50 rounded-lg p-3">
-            <h4 className="font-medium">{item.name}</h4>
-            <p className="text-sm text-gray-600">{item.feature_1}</p>
-            <span className="text-yellow-500 text-sm">★ {item.rating?.toFixed(1) || 'N/A'}</span>
-          </div>
-        ))}
-    </div>
-  )}
-
-  {/* Restaurantes */}
-  {servicio.some(s => s.type === 'restaurante') && (
-    <div className="mb-4 mt-4">
-      <h3 className="font-semibold text-md mb-2">🍽️ Restaurantes</h3>
-      {servicio
-        .filter(s => s.type === 'restaurante')
-        .map((item, index) => (
-          <div key={`${item._id}-${index}`} className="border border-green-200 bg-green-50 rounded-lg p-3">
-            <h4 className="font-medium">{item.name}</h4>
-            <p className="text-sm text-gray-600">{item.feature_1}</p>
-            <span className="text-yellow-500 text-sm">★ {item.rating?.toFixed(1) || 'N/A'}</span>
-          </div>
-        ))}
-    </div>
-  )}
-
-  {/* Itinerario de actividades ordenado */}
-  <div>
-    <h3 className="font-semibold text-md mb-2">🗺️ Actividades ({itinerario.length})</h3>
-    {itinerario.length === 0 ? (
-      <p className='text-gray-500'>No hay actividades aún.</p>
-    ) : (
-      <div className="grid grid-cols-1 gap-3">
-        {[...itinerario] // copiamos el array para no mutar el original
-          .sort((a, b) => {
-            // Convertir "HH:mm" a número para comparar
-            const aNum = parseInt(a.inicio.replace(':', ''), 10);
-            const bNum = parseInt(b.inicio.replace(':', ''), 10);
-            return aNum - bNum;
-          })
-          .map((item, index) => (
-            <div key={index} className="border border-purple-200 bg-purple-50 rounded-lg p-3">
-              <div className="flex justify-between items-center">
-                <h4 className="font-medium">{item.actividad}</h4>
-                <span className="text-sm text-gray-600">
-                  {item.inicio} - {item.fin}
-                </span>
+      {/* 3. Lista de Resultados (Scrollable) */}
+      <div className="flex-grow overflow-y-auto mb-4 pr-1">
+        {(servicio.length > 0 || itinerario.length > 0) ? (
+          <>
+            {/* Hotel */}
+            {servicio.find(s => s.type === 'hotel') && (
+              <div className="mb-4">
+                <h3 className="font-semibold text-md mb-2 text-primary">🏨 Hospedaje</h3>
+                {servicio
+                  .filter(s => s.type === 'hotel')
+                  .map((item, index) => (
+                    <div key={`${item._id}-${index}`} className="border border-blue-200 bg-blue-50 rounded-lg p-3 shadow-sm">
+                      <h4 className="font-bold text-sm">{item.name}</h4>
+                      <p className="text-xs text-gray-600 line-clamp-2">{item.feature_1}</p>
+                      <span className="text-yellow-500 text-xs font-semibold">★ {item.rating?.toFixed(1) || 'N/A'}</span>
+                    </div>
+                  ))}
               </div>
+            )}
+
+            {/* Restaurantes */}
+            {servicio.some(s => s.type === 'restaurante') && (
+              <div className="mb-4">
+                <h3 className="font-semibold text-md mb-2 text-success">🍽️ Restaurantes</h3>
+                {servicio
+                  .filter(s => s.type === 'restaurante')
+                  .map((item, index) => (
+                    <div key={`${item._id}-${index}`} className="border border-green-200 bg-green-50 rounded-lg p-3 shadow-sm">
+                      <h4 className="font-bold text-sm">{item.name}</h4>
+                      <p className="text-xs text-gray-600 line-clamp-1">{item.feature_1}</p>
+                    </div>
+                  ))}
+              </div>
+            )}
+
+            {/* Actividades */}
+            <div>
+              <h3 className="font-semibold text-md mb-2 text-purple-600">🗺️ Actividades</h3>
+              {itinerario.length > 0 && (
+                <div className="flex flex-col gap-2">
+                  {[...itinerario]
+                    .sort((a, b) => parseInt(a.inicio.replace(':', ''), 10) - parseInt(b.inicio.replace(':', ''), 10))
+                    .map((item, index) => (
+                      <div key={index} className="border border-purple-200 bg-purple-50 rounded-lg p-3 shadow-sm flex justify-between items-center">
+                        <span className="font-medium text-sm">{item.actividad}</span>
+                        <span className="text-xs bg-purple-200 text-purple-800 px-2 py-1 rounded-full whitespace-nowrap">
+                          {item.inicio} - {item.fin}
+                        </span>
+                      </div>
+                    ))}
+                </div>
+              )}
             </div>
-          ))}
+          </>
+        ) : (
+          <div className="text-center text-gray-400 py-10">
+            <p>Configura tus filtros y genera una ruta para verla aquí.</p>
+          </div>
+        )}
       </div>
-    )}
-  </div>
-</div>
 
-
+      {/* 4. Área de Guardado (Fija al final si hay ruta) */}
+      {(servicio.length > 0 || itinerario.length > 0) && (
+        <div className="pt-4 border-t mt-auto">
+          <label className="block text-sm font-medium mb-1">Nombre de la Ruta</label>
+          <input
+            type="text"
+            value={nombreRuta}
+            onChange={(e) => setNombreRuta(e.target.value)}
+            placeholder="Ej. Mi viaje de cumpleaños"
+            className="w-full p-2 border rounded mb-3 text-sm"
+          />
+          <button
+            onClick={handleGuardar}
+            className='w-full bg-primary text-white p-3 rounded-lg hover:bg-primary-dark transition font-bold shadow-lg'
+          >
+            Guardar Ruta
+          </button>
+        </div>
+      )}
 
     </div>
   );

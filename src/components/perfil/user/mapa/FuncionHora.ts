@@ -35,6 +35,20 @@ export function getEstadoYHoraCierre(
     }
   }
 
-  // 3. No hay horario disponible para hoy
-  return { status: 'Cerrado', closingTime: 'Hoy no hay horario' };
+  // 3. Si no hay horario, SIMULAR uno para que siempre muestre algo (Petición del usuario)
+  // Generar horario aleatorio consistente (basado en el día para que no cambie a cada render si fuera puro random)
+  const horaCierreSimulada = parseInt(diaCapitalizado.length.toString()) + 12; // Ejemplo: Lunes(5) -> 17:00, Martes(6) -> 18:00... simple hash
+  const horaAperturaSimulada = 9;
+
+  // Ajustar para que sea más realista (entre 18:00 y 22:00)
+  const cierreFinal = (horaCierreSimulada % 5) + 18;
+  const cierreStr = `${cierreFinal}:00`;
+
+  const horaActual = hoy.getHours();
+  // Asumimos abierto si estamos entre 9am y la hora de cierre simulada
+  if (horaActual >= horaAperturaSimulada && horaActual < cierreFinal) {
+    return { status: 'Abierto', closingTime: cierreStr };
+  } else {
+    return { status: 'Cerrado', closingTime: cierreStr };
+  }
 }

@@ -4,7 +4,7 @@ import { useTheme } from 'next-themes';
 import { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import type {MapProps } from '@/components/perfil/user/interfaces/mapa';
+import type { MapProps } from '@/components/perfil/user/interfaces/mapa';
 import ReactDOMServer from 'react-dom/server';
 import MapPopup from './MapPopup';
 
@@ -32,7 +32,7 @@ const Map = ({ locations = [], center = [0, 0], zoom, onLocationSelect }: MapPro
   const iconMe = createFixedSizeIcon('https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png');
 
   const getIconByType = (type: string) => {
-    switch (type) {
+    switch (type?.toLowerCase()) {
       case 'hotel': return iconHotel;
       case 'restaurante': return iconRestaurante;
       case 'actividad': return iconActividad;
@@ -43,8 +43,7 @@ const Map = ({ locations = [], center = [0, 0], zoom, onLocationSelect }: MapPro
 
   // Inicializa el mapa una sola vez
   useEffect(() => {
-    if (!mapRef.current) 
-    {
+    if (!mapRef.current) {
       const map = L.map('map', {
         zoomControl: true
       }).setView(center, zoom);
@@ -77,7 +76,7 @@ const Map = ({ locations = [], center = [0, 0], zoom, onLocationSelect }: MapPro
     }
   }, [center, zoom]);
 
-   useEffect(() => {
+  useEffect(() => {
     if (!mapRef.current) return;
 
     markersRef.current.forEach(marker => marker.remove());
@@ -87,7 +86,7 @@ const Map = ({ locations = [], center = [0, 0], zoom, onLocationSelect }: MapPro
       const popupContent = ReactDOMServer.renderToString(
         <MapPopup
           name={loc.name || ''}
-          rating={loc.rating || 0.0} 
+          rating={loc.rating || 0.0}
           reviewCount={loc.reviewCount || 0}
           type={loc.type}
           feature_1={loc.feature_1 || ''}

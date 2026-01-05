@@ -18,7 +18,7 @@ export default function MapaPage() {
   const [searchTerm, setSearchTerm] = useState<string>("");
   const [isPanelVisible, setIsPanelVisible] = useState<boolean>(false);
   const [locations, setLocations] = useState<Servicio[]>([]);
-  const [eventosData, setEventosData] = useState<any[]>([]); 
+  const [eventosData, setEventosData] = useState<any[]>([]);
   const [selectedEventoId, setSelectedEventoId] = useState<string | null>(null);
   const selectedEvento = eventosData.find(e => e._id === selectedEventoId);
 
@@ -53,7 +53,7 @@ export default function MapaPage() {
   //       };
   //     });
 
-        
+
 
   //       setLocations(locs);
   //       setEventosData(eventos);
@@ -86,9 +86,9 @@ export default function MapaPage() {
 
         const serviciosMapped: Servicio[] = eventos.map((item: any): Servicio => {
           const { status, closingTime } = getEstadoYHoraCierre(item.horarios, item.fecha);
-
           return {
-            _id: item._id,
+            ...item,
+            _id: `event_${item.id || item._id}`,
             lat: item.coordenadas.lat,
             lng: item.coordenadas.long,
             name: item.nombre,
@@ -108,7 +108,8 @@ export default function MapaPage() {
         const hotelesMapped: Servicio[] = hoteles.map((item: any): Servicio => {
           const { status, closingTime } = getEstadoYHoraCierre(item.horarios, null);
           return {
-            _id: item._id,
+            ...item,
+            _id: `hotel_${item.id || item._id}`,
             lat: item.coordenadas.lat,
             lng: item.coordenadas.long,
             name: item.nombre,
@@ -128,7 +129,8 @@ export default function MapaPage() {
         const restaurantesMapped: Servicio[] = restaurantes.map((item: any): Servicio => {
           const { status, closingTime } = getEstadoYHoraCierre(item.horarios, null);
           return {
-            _id: item._id,
+            ...item,
+            _id: `res_${item.id || item._id}`,
             lat: item.coordenadas.lat,
             lng: item.coordenadas.long,
             name: item.nombre,
@@ -145,15 +147,11 @@ export default function MapaPage() {
           };
         });
 
-        console.log('Servicios:', serviciosMapped);
-        console.log('Hoteles:', hotelesMapped);
-        console.log('Restaurantes:', restaurantesMapped);
-
         const allLocations = [...serviciosMapped, ...hotelesMapped, ...restaurantesMapped];
 
         setLocations(allLocations);
-        // setEventosData(eventos);
-        setEventosData([...eventos, ...hoteles, ...restaurantes]);
+        // Guardamos los mismos objetos mapeados en eventosData para que el "find" funcione con el ID prefijado
+        setEventosData(allLocations);
       } catch (error) {
         console.error('Error cargando datos del mapa:', error);
       }
@@ -163,9 +161,7 @@ export default function MapaPage() {
   }, []);
 
 
-  useEffect(() => {
-    console.log(locations);
-  }, [locations]);
+
 
   // Función para manejar la selección de un marcador
   const handleLocationSelect = (id: string) => {
@@ -179,54 +175,61 @@ export default function MapaPage() {
     setSelectedEventoId(null)
   };
 
-return (
-  <div className="relative h-screen w-full overflow-hidden">
-    {/* Mapa (ocupará todo el espacio disponible) */}
-    <div className="absolute inset-0 z-0">
-      <Map locations={locations} center={center} zoom={zoom} onLocationSelect={handleLocationSelect} />
-    </div>
+  // Filtrar ubicaciones según el término de búsqueda
+  const filteredLocations = locations.filter(loc => {
+    if (!searchTerm) return true;
+    const term = searchTerm.toLowerCase();
+    return (
+      loc.name?.toLowerCase().includes(term) ||
+      loc.feature_1?.toLowerCase().includes(term) ||
+      loc.type?.toLowerCase().includes(term)
+    );
+  });
 
-    {/* Panel de información (aparece/desaparece) */}
-    {selectedEvento && (
-    <div className={`absolute h-full w-full sm:w-1/4 z-2 rounded-r-xl shadow-lg transition-all duration-300 transform ${isPanelVisible ? 'translate-x-0' : '-translate-x-full'}`}>
-      <Infoevent servicio={selectedEvento} onClose={handlePanelToggle} />     
-    </div>
-    )}
+  return (
+    <div className="relative h-screen w-full overflow-hidden">
+      {/* Mapa (ocupará todo el espacio disponible) */}
+      <div className="absolute inset-0 z-0">
+        <Map locations={filteredLocations} center={center} zoom={zoom} onLocationSelect={handleLocationSelect} />
+      </div>
 
-    {/* Barra de búsqueda (posicionada sobre el mapa) */}
-    <div className={`absolute z-4 w-full sm:w-1/3 top-5 transition-all duration-300 ${isPanelVisible ? 'sm:ml-[25%]' : 'sm:ml-4'}`}>
-      <div className="relative mx-4">
-        <input
-          type="text"
-          placeholder="Buscar categoría..."
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          className="border bg-detail border-text text-text p-2 w-full rounded-xl pl-10 pr-10 focus:outline-none focus:ring-1 focus:ring-primary"
-        />
-        {/* Ícono de búsqueda */}
-        <div className="absolute left-3 top-3 text-gray-400">
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
+      {/* Panel de información (aparece/desaparece) */}
+      {selectedEvento && (
+        <div className={`absolute h-full w-full sm:w-1/4 z-2 rounded-r-xl shadow-lg transition-all duration-300 transform ${isPanelVisible ? 'translate-x-0' : '-translate-x-full'}`}>
+          <Infoevent servicio={selectedEvento} onClose={handlePanelToggle} />
         </div>
-        {/* Botón para limpiar */}
-        {searchTerm && (
-          <button 
-            onClick={() => setSearchTerm("")}
-            className="absolute right-3 top-3 text-gray-400 hover:text-gray-600"
-            aria-label="Limpiar búsqueda"
-          >
+      )}
+
+      {/* Barra de búsqueda (posicionada sobre el mapa) */}
+      <div className={`absolute z-4 w-full sm:w-1/3 top-5 transition-all duration-300 ${isPanelVisible ? 'sm:ml-[25%]' : 'sm:ml-4'}`}>
+        <div className="relative mx-4">
+          <input
+            type="text"
+            placeholder="Buscar por nombre, categoría o tipo..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="border bg-detail border-text text-text p-2 w-full rounded-xl pl-10 pr-10 focus:outline-none focus:ring-1 focus:ring-primary shadow-lg"
+          />
+          {/* Ícono de búsqueda */}
+          <div className="absolute left-3 top-3 text-gray-400">
             <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
-          </button>
-        )}
+          </div>
+          {/* Botón para limpiar */}
+          {searchTerm && (
+            <button
+              onClick={() => setSearchTerm("")}
+              className="absolute right-3 top-3 text-gray-400 hover:text-gray-600"
+              aria-label="Limpiar búsqueda"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          )}
+        </div>
       </div>
     </div>
-
-
-
-
-  </div>
-);
+  );
 }

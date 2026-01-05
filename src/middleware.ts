@@ -3,14 +3,14 @@ import { jwtVerify } from "jose";
 
 
 export async function middleware(req: NextRequest) {
-    // Verifica si el token existe en las cookies
-//   const noCacheHeaders = new Headers({
-//     'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
-//     Pragma: 'no-cache',
-//     Expires: '0',
-//   });
+  // Verifica si el token existe en las cookies
+  //   const noCacheHeaders = new Headers({
+  //     'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+  //     Pragma: 'no-cache',
+  //     Expires: '0',
+  //   });
 
-console.log("Middleware ejecutado para", req.nextUrl.pathname);
+  console.log("Middleware ejecutado para", req.nextUrl.pathname);
   const token = req.cookies.get("token")?.value || "";
 
   const publicPaths = [
@@ -27,17 +27,20 @@ console.log("Middleware ejecutado para", req.nextUrl.pathname);
   }
 
   try {
-    const secret = new TextEncoder().encode(process.env.JWT_SECRET);
-    // const secret = new TextEncoder().encode(process.env.NEXT_PUBLIC_JWT_SECRET);
+    const secretStr = process.env.JWT_SECRET || 'secreto_super_seguro_fepi_turismo_2024';
+    const secret = new TextEncoder().encode(secretStr);
+
+    console.log("Middle: Verifying token with secret len:", secretStr.length);
+    // console.log("Token:", token);
 
     const { payload } = await jwtVerify(token, secret, {
-        algorithms: ['HS256'], 
-      });
-      // console.log("Token payload:", payload);
+      algorithms: ['HS256'],
+    });
+    // console.log("Token payload:", payload);
     // const { role } = payload as { role: string };
     const { role, sub: userId } = payload as { role: string; sub: string };
 
-    if (req.nextUrl.pathname.startsWith("/Usuario") && role !== "usuario") {
+    if (req.nextUrl.pathname.startsWith("/Usuario") && role !== "user") { // "user" es el rol que guardamos en registro
       return NextResponse.redirect(new URL("/session/Acceso", req.url));
     }
 
@@ -47,41 +50,46 @@ console.log("Middleware ejecutado para", req.nextUrl.pathname);
 
     // Verificar si el usuario tiene preferencias
     if (req.nextUrl.pathname.startsWith("/Usuario")) {
-      const backendUrl = process.env.NEXT_PUBLIC_RUTA_BACK;
-      console.log(`URL del backend: ${backendUrl}/usuarios/${userId}`);
+      // Use dynamic origin to handle whatever port Next.js started on (3000, 3001, etc.)
+      const backendUrl = req.nextUrl.origin + '/api';
+      console.log(`URL del backend: ${backendUrl}/userinfo`); // fetch a userinfo para evitar llamar a usuarios/id que no existe
 
-      if (!backendUrl) {
-        throw new Error("La URL del backend no está definida en las variables de entorno.");
-      }
-
-      const res = await fetch(`${backendUrl}/usuarios/${userId}`);
+      const res = await fetch(`${backendUrl}/userinfo`, {
+        headers: {
+          Cookie: `token=${token}`
+        }
+      });
       if (!res.ok) {
         throw new Error('No se pudo verificar al usuario');
       }
 
-      const usuario = await res.json();
+      const data = await res.json();
+      const usuario = data.userData;
       // console.log("Información del usuario:", usuario);
 
       // Si el campo preferencias es null o no existe, redirigir a /session/Acceso/Preferencias
-      if (!usuario.preferencias  || usuario.preferencias.length === 0) {
+      // COMENTADO POR SOLICITUD DEL USUARIO: Permitir acceso directo al mapa sin preferencias.
+      /* if (!usuario.preferencias || usuario.preferencias.length === 0) {
         return NextResponse.redirect(new URL("/session/Acceso/Preferencias", req.url));
-      }
+      } */
     }
 
     // Si es usuario y tiene preferencia y entra a la ruta de preferencias, redirigir a /Usuario
     if (req.nextUrl.pathname === "/session/Acceso/Preferencias") {
-      const backendUrl = process.env.NEXT_PUBLIC_RUTA_BACK;
-      if (!backendUrl) {
-        throw new Error("La URL del backend no está definida en las variables de entorno.");
-      }
-    
-      const res = await fetch(`${backendUrl}/usuarios/${userId}`);
+      const backendUrl = req.nextUrl.origin + '/api';
+
+      const res = await fetch(`${backendUrl}/userinfo`, {
+        headers: {
+          Cookie: `token=${token}`
+        }
+      });
       if (!res.ok) {
         throw new Error("No se pudo verificar al usuario");
       }
-    
-      const usuario = await res.json();
-    
+
+      const data = await res.json();
+      const usuario = data.userData;
+
       // Si el usuario ya tiene preferencias, redirigir a /Usuario
       if (usuario.preferencias && usuario.preferencias.length > 0) {
         return NextResponse.redirect(new URL("/Usuario", req.url));

@@ -62,34 +62,33 @@ const TarjetasPage: React.FC = () => {
         predeterminada: false
       }
     ];
-    
+
     setTarjetas(tarjetasEjemplo);
   }, []);
 
   // Guardar tarjeta
   const guardarTarjeta = (nuevaTarjeta: TarjetaFormData) => {
     // En un caso real, aquí enviaríamos los datos a una API
-    console.log('Tarjeta a guardar:', nuevaTarjeta);
-    
+
     // Simulamos la respuesta exitosa de la API
     setTimeout(() => {
       // Si la nueva tarjeta es predeterminada, desmarcar las demás
       let tarjetasActualizadas = [...tarjetas];
-      
+
       if (nuevaTarjeta.predeterminada) {
         tarjetasActualizadas = tarjetasActualizadas.map(t => ({
           ...t,
           predeterminada: false
         }));
       }
-      
+
       // Añadir nueva tarjeta con un ID generado
       const id = 'card_' + Math.random().toString(36).substr(2, 9);
-      
+
       // Ocultar número completo excepto últimos 4 dígitos
       const numeroLimpio = nuevaTarjeta.numeroTarjeta.replace(/\s+/g, '');
       const numeroEnmascarado = '**** **** **** ' + numeroLimpio.slice(-4);
-      
+
       tarjetasActualizadas.push({
         id,
         tipo: nuevaTarjeta.tipo,
@@ -100,11 +99,11 @@ const TarjetasPage: React.FC = () => {
         fechaVencimiento: nuevaTarjeta.fechaVencimiento,
         predeterminada: nuevaTarjeta.predeterminada
       });
-      
+
       setTarjetas(tarjetasActualizadas);
       setMostrarFormulario(false);
       setTarjetaGuardadaExito(true);
-      
+
       // Ocultar mensaje de éxito después de 3 segundos
       setTimeout(() => {
         setTarjetaGuardadaExito(false);
@@ -116,7 +115,7 @@ const TarjetasPage: React.FC = () => {
   const eliminarTarjeta = (id: string) => {
     // En un caso real, aquí enviaríamos una petición a la API
     console.log('Eliminando tarjeta:', id);
-    
+
     // Actualizar estado local
     setTarjetas(tarjetas.filter(t => t.id !== id));
   };
@@ -125,7 +124,7 @@ const TarjetasPage: React.FC = () => {
   const establecerPredeterminada = (id: string) => {
     // En un caso real, aquí enviaríamos una petición a la API
     console.log('Estableciendo tarjeta predeterminada:', id);
-    
+
     // Actualizar estado local
     setTarjetas(tarjetas.map(t => ({
       ...t,
@@ -146,7 +145,7 @@ const TarjetasPage: React.FC = () => {
   return (
     <div className="max-w-4xl mx-auto p-4">
       <h1 className="text-2xl font-bold mb-6 text-text">Mis Tarjetas</h1>
-      
+
       {/* Mensaje de éxito */}
       {tarjetaGuardadaExito && (
         <div className="bg-secondary border border-secondary text-text px-4 py-3 rounded relative mb-4" role="alert">
@@ -155,10 +154,10 @@ const TarjetasPage: React.FC = () => {
           </span>
         </div>
       )}
-      
+
       <div className="bg-background rounded-lg shadow-text p-6">
         <h2 className="text-xl font-semibold mb-4 text-text">Tarjetas guardadas</h2>
-        
+
         {tarjetas.length === 0 ? (
           <div className="text-center py-6">
             <p className="text-text-secondary mb-4">No tienes tarjetas guardadas</p>
@@ -184,24 +183,24 @@ const TarjetasPage: React.FC = () => {
                       </span>
                     )}
                   </div>
-                  
+
                   <div className="text-sm text-text-secondary mb-3">
                     <p><span className="font-medium">{tarjeta.numeroTarjeta}</span></p>
                     <p>{tarjeta.nombreTarjeta}</p>
                     <p>Exp: {tarjeta.fechaVencimiento}</p>
                   </div>
-                  
+
                   <div className="flex items-center mt-3 xs:flex-col xs:items-start">
                     {!tarjeta.predeterminada && (
-                      <button 
+                      <button
                         onClick={() => establecerPredeterminada(tarjeta.id)}
                         className="text-sm text-primary hover:text-primary-strong hover:underline"
                       >
                         Establecer como predeterminada
                       </button>
                     )}
-                    
-                    <button 
+
+                    <button
                       onClick={() => eliminarTarjeta(tarjeta.id)}
                       className="text-sm text-danger hover:text-danger-hover hover:underline flex items-center ml-auto xs:ml-0 xs:mt-2"
                     >
@@ -211,7 +210,7 @@ const TarjetasPage: React.FC = () => {
                 </div>
               ))}
             </div>
-            
+
             <button
               onClick={() => setMostrarFormulario(true)}
               className="flex items-center text-primary hover:text-primary-strong hover:underline"
@@ -221,15 +220,15 @@ const TarjetasPage: React.FC = () => {
           </>
         )}
       </div>
-      
+
       {/* Modal para añadir tarjeta */}
       {mostrarFormulario && (
-        <FormularioTarjeta 
+        <FormularioTarjeta
           onSubmit={guardarTarjeta}
           onCancel={() => setMostrarFormulario(false)}
         />
       )}
-      
+
       {/* Información sobre seguridad */}
       <div className="mt-8 bg-detail p-5 rounded-lg">
         <h3 className="font-bold mb-2 text-text"><IconoCheck /> Información segura</h3>
